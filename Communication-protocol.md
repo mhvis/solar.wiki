@@ -56,33 +56,33 @@ Response identifier: `01 82 02`, end bytes differ. Payload consists of a number
 of integers of 2 bytes each (integer count = payload length / 2). I received 27
 integers/values. The meanings as far as I know:
 
-1 Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
-1 PV1 voltage in decivolts (2975 = 297.5 V)
-1 PV2 voltage in decivolts
-1 PV1 current in deciampère
-1 PV2 current in deciampère
-1 ?
-1 Total operation time in hours
-1 ?
-1 Energy produced today in decawatt hour (474 = 4.74 kW h)
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 ?
-1 PV1 input in watt
-1 PV2 input in watt
-1 Single phase grid in deciampère
-1 Single phase grid in decivolts
-1 Single phase grid in centihertz (4998 = 49.98 Hz)
-1 Output power in watt
-1 ?
-1 ?
+1. Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
+1. PV1 voltage in decivolts (2975 = 297.5 V)
+1. PV2 voltage in decivolts
+1. PV1 current in deciampère
+1. PV2 current in deciampère
+1. ?
+1. Total operation time in hours
+1. ?
+1. Energy produced today in decawatt hour (474 = 4.74 kW h)
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. ?
+1. PV1 input in watt
+1. PV2 input in watt
+1. Single phase grid in deciampère
+1. Single phase grid in decivolts
+1. Single phase grid in centihertz (4998 = 49.98 Hz)
+1. Output power in watt
+1. ?
+1. ?
 
 ### Historical data
 
