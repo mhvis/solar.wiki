@@ -77,12 +77,12 @@ integers/values. The meanings as far as I know:
 1. ?
 1. PV1 input in watt
 1. PV2 input in watt
-1. Single phase grid in deciampère
-1. Single phase grid in decivolts
-1. Single phase grid in centihertz (4998 = 49.98 Hz)
+1. Single phase grid current in deciampère
+1. Single phase grid voltage in decivolts
+1. Single phase grid frequency in centihertz (4998 = 49.98 Hz)
 1. Output power in watt
 1. ?
-1. ?
+1. Total energy produced, UNCONFIRMED
 
 ### Historical data
 
