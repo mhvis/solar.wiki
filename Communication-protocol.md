@@ -1,28 +1,124 @@
 This document describes my findings on the communication protocol used when talking with a Samil Power inverter over the network. The inverter used while deciphering is SolarRiver 4500 TL-D. This protocol probably also applies to SolarRiver TL, SolarRiver TL-D and SolarLake TL series inverters (since these also work with [SolarPower Browser V3](http://www.samilpower.com/downloads_single.php?id=1)). Feel free to update this with own findings. If you can confirm that it works for your inverter, than that's also nice to add.
 
-## Relevant inverters
+# Relevant inverters
 
 * SolarRiver TL series
 * SolarRiver TL-D series
 * SolarLake TL series
 
-### Confirmed
+## Confirmed
 
 * SolarRiver 4500 TL-D
 
-## Discovery
+# Discovery
 
-The following message is broadcasted over UDP port 1300 to discover inverters in the network:
+The following message is broadcasted over UDP port 1300 to discover inverters in
+the network:
 
-`55 aa 00 40 02 00 0b 49 20 41 4d 20 53 45 52 56 45 52 04 3a` (hex).
+```
+0000   55 aa 00 40 02 00 0b 49 20 41 4d 20 53 45 52 56  U..@...I AM SERV
+0010   45 52 04 3a                                      ER.:
+```
 
+The message format is explained later, the payload here is `I AM SERVER`.
 Inverters will respond by opening a TCP connection to the host on port 1200.
 
-## Communication
+# Communication
 
-Time between a request and response was for me typically 1.5 seconds.
+When a TCP connection is made, the server (you) can make requests. The inverter
+will send a response for your request. For me the time between a request and
+response was typically 1.5 seconds.
 
-***
+All messages have the following format, in order:
+
+* 2 bytes, always 0x55 0xaa.
+* 3 unknown bytes, I think an identifier for the type of request/response.
+* 2 bytes: an integer denoting the payload length.
+* The payload.
+* 2 bytes at the end, I do not know what they mean, they appear time-sensitive.
+
+(Integers in messages are always 2 bytes and big endian.)
+
+## Messages
+
+### Model/version info
+
+Request has identifier `01 03 02`, empty payload, and end bytes `01 05`.
+
+Response has identifier `01 83 00` and end bytes `11 88`. To-do add payload
+description.
+
+### Current values (voltage, temperature, etcetera)
+
+Request identifier: `01 02 02`, end bytes: `01 04`, empty payload.
+
+Response identifier: `01 82 02`, end bytes differ. Payload consists of a number
+of integers of 2 bytes each (integer count = payload length / 2). I received 27
+integers/values. The meanings as far as I know:
+
+1 Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
+1 PV1 voltage in decivolts (2975 = 297.5 V)
+1 PV2 voltage in decivolts
+1 PV1 current in deciampère
+1 PV2 current in deciampère
+1 ?
+1 Total operation time in hours
+1 ?
+1 Energy produced today in decawatt hour (474 = 4.74 kW h)
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 ?
+1 PV1 input in watt
+1 PV2 input in watt
+1 Single phase grid in deciampère
+1 Single phase grid in decivolts
+1 Single phase grid in centihertz (4998 = 49.98 Hz)
+1 Output power in watt
+1 ?
+1 ?
+
+### Historical data
+
+Request identifier: `06 01 02`, end bytes: `01 2a`. The payload has length 2 and
+consists of two integers with length 1. The first integer denotes the last two
+digits of the start year to request, the second integer denotes the last two
+digits of the end year to request.
+
+The server responds with multiple messages until all requested data is
+transferred. The identifier of each message: `06 61 00`, end bytes: `17 88`.
+Payload explanation: to-do...
+
+### Unknown message 1
+
+Request identifier: `01 00 02`, end bytes: `01 02`, empty payload.
+
+Response identifier: `01 80 00`, end bytes: `04 7e`. Payload is for me the
+following list of bytes, printed as decimal values: `0 1 2 4 5 9 10 12 17 23 24
+27 28 29 30 31 32 33 34 39 40 49 50 51 52 53 54`
+
+### Unknown message 2
+
+Request identifier: `01 09 02`, end bytes: `01 0b`, empty payload.
+
+Response identifier: `01 89 00`, end bytes: `01 ee`. Payload was for me `55 0c
+00 00`.
+
+### Unknown message 3
+
+Request identifier: `04 00 02`, end bytes: `01 05`, empty payload.
+
+Response identifier: `04 80 00`, end bytes: `02 26`. The payload was for me a
+byte with value 2 followed by a long sequence of bytes with value 0 (160 bytes).
+
+
+## Packet data samples I used for learning the protocol
 
 Request: `55 aa 01 03 02 00 00 01 05`
 
