@@ -84,8 +84,6 @@ Request: `55 aa 01 02 02 00 00 01 04`. Response after 2 seconds:
 0030   76 00 38 09 1b 13 86 04 fb 00 01 b1 cc 09 b8     v.8............
 ```
 
-***
-
 Request (283): `55 aa 01 02 02 00 00 01 04`. Response after 2 seconds:
 
 ```
@@ -94,8 +92,6 @@ Request (283): `55 aa 01 02 02 00 00 01 04`. Response after 2 seconds:
 0020   00 00 00 00 00 00 00 00 00 00 00 00 00 02 8c 02  ................
 0030   75 00 38 09 16 13 86 04 f8 00 01 b1 cc 09 b2     u.8............
 ```
-
-***
 
 Request (291): `55 aa 01 02 02 00 00 01 04`. Response (294) after 2 seconds:
 
@@ -106,9 +102,18 @@ Request (291): `55 aa 01 02 02 00 00 01 04`. Response (294) after 2 seconds:
 0030   72 00 37 09 14 13 86 04 f5 00 01 b1 cc 09 ad     r.7............
 ```
 
-***
+A couple more...
 
-A couple more of the same request/response sequences.
+Request (311), response (316) after 2 seconds:
+
+```
+0000   55 aa 01 82 00 00 36 01 77 0b 9c 0b ed 00 15 00  U.....6.w.......
+0010   14 00 00 28 40 00 01 01 da 00 00 00 00 00 00 00  ...(@...........
+0020   00 00 00 00 00 00 00 00 00 00 00 00 00 02 87 02  ................
+0030   6f 00 37 09 16 13 86 04 ea 00 01 b1 cc 09 91     o.7............
+```
+
+A couple more...
 
 ***
 
