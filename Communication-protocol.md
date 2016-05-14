@@ -231,7 +231,7 @@ Bytes:
 0x07: last two digits of start year (0x10 = 16 -> 2016)
 0x08: last two digits of end year (0x10 = 16 -> 2016)
 0x09: end, 01 2a
-
+```
 
 The server responses with multiple packets:
 
