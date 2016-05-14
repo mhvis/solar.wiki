@@ -20,6 +20,10 @@ Inverters will respond by opening a TCP connection to the host on port 1200.
 
 ## Communication
 
+Time between a request and response was for me typically 1.5 seconds.
+
+***
+
 Request: `55 aa 01 03 02 00 00 01 05`
 
 Response after 2 seconds:
@@ -31,6 +35,23 @@ Response after 2 seconds:
 0040   00 00 00 56 31 2e 33 30 56 31 2e 33 30 32 11 88  ...V1.30V1.302..
 ```
 
+Bytes:
+* 0x00: 55 aa 01, same as request
+* 0x03: 83 00, message type identifier?
+* 0x05: payload length, 0x47 = 71 bytes, payload end: 0x7+0x47=0x4e
+* 0x07: payload start, 0x31? length?
+* 0x08: "  4500"
+* 0x0e: "V1.30"
+* 0x13: "River 4500TL-D"
+* 0x21: 00 20
+* 0x23: "SamilPower"
+* 0x2d: 00 20 20 20 20 20
+* 0x33: "DW413B8080"
+* 0x3d: 00 00 00 00 00 00
+* 0x43: "V1.30V1.30"
+* 0x4d: 32?
+* 0x4e: 11 88, end
+
 ***
 
 Request: `55 aa 01 00 02 00 00 01 02`, response after 2 seconds:
@@ -41,11 +62,26 @@ Request: `55 aa 01 00 02 00 00 01 02`, response after 2 seconds:
 0020   35 36 04 7e                                      56.~
 ```
 
+Bytes:
+* 0x00: 55 aa 01, same as request
+* 0x03: 80 00
+* 0x05: 00 1b, payload length, 0x1b = 27 bytes
+* 0x07: decimal byte values: 0 1 2 4 5 9 10 12 17 23 24 27 28 29 30 31 32 33 34
+39 40 49 50 51 52 53 54?
+* 0x22: 04 7e?
+
 ***
 
 Request: `55 aa 01 09 02 00 00 01 0b`.
 
 Response after 2 seconds: `55 aa 01 89 00 00 04 55 0c 00 00 01 ee`
+
+Bytes:
+* 0x00: 55 aa 01, same as request
+* 0x03: 89 00?
+* 0x05: 00 04, payload length (4 bytes)
+* 0x07: 55 0c 00 00? payload
+* 0x0b: 01 ee? end
 
 ***
 
@@ -65,6 +101,13 @@ Response after 2 seconds:
 0090   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 00a0   00 00 00 00 00 00 00 00 02 26                    .........&
 ```
+
+Bytes:
+* 0x00: 55 aa 04, same as request
+* 0x03: 80 00
+* 0x05: 00 a1 = 161, length of payload
+* 0x07: payload, all zeros?
+* 0xa8: 02 26, end
 
 ***
 
@@ -106,10 +149,11 @@ Response 309:
 0030   6f 00 37 09 14 13 86 04 ee 00 01 b1 cc 09 a0     o.7............
 ```
 
-Bytes, offset is hexadecimal, values are received big endian:
+Bytes, offset is in hexadecimal, values are received big endian:
 
-* 0x00: 55aa
-* 0x02: ?
+* 0x00: 55 aa 01, same as request
+* 0x03: 82 00 00 36?
+* 0x05: 0x0 0x36, payload length (0x07+0x36 = 0x3d)
 * 0x07: internal temperature in deci-Celcius (375 = 37.5 degrees Celcius)
 * 0x09: PV1 voltage in deci-volts (0x0b9f = 2975 = 297.5 V)
 * 0x0b: PV2 voltage (0x0bf6 = 3062 = 306.2V)
@@ -128,7 +172,7 @@ Bytes, offset is hexadecimal, values are received big endian:
 * 0x37: output power in watt
 * 0x39: ? 1
 * 0x3b: ? 0xb1cc = 45516
-* 0x3d: ? 0x9a0 = 2464
+* 0x3d: payload end, 0x9a0 = 2464?
 
 
 SolarPower Browser values after above response:
