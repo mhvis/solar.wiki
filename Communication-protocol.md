@@ -112,7 +112,34 @@ Response 309:
 0020   00 00 00 00 00 00 00 00 00 00 00 00 00 02 88 02  ................
 0030   6f 00 37 09 14 13 86 04 ee 00 01 b1 cc 09 a0     o.7............
 ```
+
+Bytes, offset is hexadecimal, values are received big endian:
+
+* 0x00: 55aa
+* 0x02: ?
+* 0x07: internal temperature in deci-Celcius (375 = 37.5 degrees Celcius)
+* 0x09: PV1 voltage in deci-volts (0x0b9f = 2975 = 297.5 V)
+* 0x0b: PV2 voltage (0x0bf6 = 3062 = 306.2V)
+* 0x0d: PV1 current in deci-ampere (0x0015 = 21 = 2.1 A)
+* 0x0f: PV2 current
+* 0x11: ? 0
+* 0x13: total operation hours (0x2840 = 10304 hours)
+* 0x15: ? 1
+* 0x17: energy today in decawatt hour (0x1da = 474 = 4.74 kW h)
+* 0x19: ? a lot of zeros
+* 0x2d: PV1 input in watt (0x288 = 648 W)
+* 0x2f: PV2 input in watt
+* 0x31: single phase grid in deciampère
+* 0x33: single phase grid in decivolts
+* 0x35: single phase grid in centihertz (0x1386 = 4998 = 49.98 Hz)
+* 0x37: output power in watt
+* 0x39: ? 1
+* 0x3b: ? 0xb1cc = 45516
+* 0x3d: ? 0x9a0 = 2464
+
+
 SolarPower Browser values after above response:
+
 ```
 Operation mode: normal
 Total operation hour: 10304 h
