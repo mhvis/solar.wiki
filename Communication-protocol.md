@@ -113,6 +113,45 @@ Request (311), response (316) after 2 seconds:
 0030   6f 00 37 09 16 13 86 04 ea 00 01 b1 cc 09 91     o.7............
 ```
 
+SolarPower Browser values after above response:
+```
+Operation mode: normal
+Total operation hour: 10304 h
+
+ID info
+Device type: single phase inverter
+VA rating: 4500
+Model name: River 4500TL-D
+Manufacturer: SamilPower
+Serial number: DW413B8080
+
+Input data
+PV1 input: 648 W
+PV2 input: 623 W
+PV1 voltage: 297.5 V
+PV2 voltage: 306.2 V
+PV1 current: 2.1 A
+PV2 current: 2.0 A
+
+Output data
+Output power: 1262 W
+Energy today: 4.74 kWh
+Energy total: 11105.2 kWh
+
+Single phase
+Grid: 232.4 V
+Grid: 5.5 A
+Grid: 49.98 Hz
+
+Other data
+Internal: 37.5 deg C
+Heatsink: 0.0 deg C
+Reduced: 11071.884 kg
+Reduced: 333.156 kg
+Reduced: 2976.194 kg
+Reduced: 4442.080 kg
+```
+
 A couple more...
 
 ***
