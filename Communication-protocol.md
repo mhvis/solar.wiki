@@ -1,4 +1,11 @@
-This document describes my findings on the communication protocol used when talking with a Samil Power inverter over the network. The inverter used while deciphering is SolarRiver 4500 TL-D. This protocol probably also applies to SolarRiver TL, SolarRiver TL-D and SolarLake TL series inverters (since these also work with [SolarPower Browser V3](http://www.samilpower.com/downloads_single.php?id=1)). Feel free to update this with own findings. If you can confirm that it works for your inverter, than that's also nice to add.
+This document describes my findings on the communication protocol used when
+talking with a Samil Power inverter over the network. The inverter used while
+deciphering is SolarRiver 4500 TL-D. This protocol probably also applies to
+SolarRiver TL, SolarRiver TL-D and SolarLake TL series inverters (since these
+also work with
+[SolarPower Browser V3](http://www.samilpower.com/downloads_single.php?id=1)).
+Feel free to update this with own findings. If you can confirm that it works for
+your inverter, than that's also nice to add.
 
 # Relevant inverters
 
@@ -78,12 +85,12 @@ integers/values. The meanings as far as I know:
 1. ?
 1. PV1 input power in watt
 1. PV2 input power in watt
-1. Single phase grid in deciampère
-1. Single phase grid in decivolts
-1. Single phase grid in centihertz (4998 = 49.98 Hz)
+1. Single phase grid current in deciampère
+1. Single phase grid voltage in decivolts
+1. Single phase grid frequency in centihertz (4998 = 49.98 Hz)
 1. Output power in watt
 1. ?
-1. ?
+1. Total energy produced, UNCONFIRMED
 
 ### Historical data
 
