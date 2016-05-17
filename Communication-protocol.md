@@ -37,7 +37,8 @@ All messages have the following format, in order:
 * The payload.
 * 2 bytes at the end, I do not know what they mean, they appear time-sensitive.
 
-(Integers in messages are always 2 bytes and big endian.)
+(Integers in messages are always 2 bytes and big endian unless stated
+otherwise.)
 
 ## Messages
 
@@ -75,8 +76,8 @@ integers/values. The meanings as far as I know:
 1. ?
 1. ?
 1. ?
-1. PV1 input in watt
-1. PV2 input in watt
+1. PV1 input power in watt
+1. PV2 input power in watt
 1. Single phase grid in deciampère
 1. Single phase grid in decivolts
 1. Single phase grid in centihertz (4998 = 49.98 Hz)
