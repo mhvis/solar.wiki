@@ -7,6 +7,10 @@ also work with
 Feel free to update this with own findings. If you can confirm that it works for
 your inverter, than that's also nice to add.
 
+The [discovery](#discovery) and [communication](#communication) parts explain
+the communication protocol, the parts after that don't add value, they're just a
+collection of resources.
+
 # Relevant inverters
 
 * SolarRiver TL series
@@ -54,7 +58,7 @@ otherwise.)
 Request has identifier `01 03 02`, empty payload, and end bytes `01 05`.
 
 Response has identifier `01 83 00` and end bytes `11 88`. To-do add payload
-description.
+description, see also ... .
 
 ### Current values (voltage, temperature, etcetera)
 
@@ -126,7 +130,11 @@ Response identifier: `04 80 00`, end bytes: `02 26`. The payload was for me a
 byte with value 2 followed by a long sequence of bytes with value 0 (160 bytes).
 
 
-## Packet data samples I used for learning the protocol
+# Packet data samples
+
+This is a collection of packets I used for determining the protocol.
+
+***
 
 Request: `55 aa 01 03 02 00 00 01 05`
 
@@ -369,4 +377,29 @@ The server responses with multiple packets:
 0040   0a 32 33 3a 30 30 2c 30 2e 30 30 20 0d 0a 0a de  .23:00,0.00 ....
 
 ...
+```
+
+# Other resources
+
+## ~/Data/ID Info/DW413B8080.csv
+
+```
+Serial number,Device Type,VA rating,Firmware Ver,Model Name,Manufacturer,Communication Ver,Other Ver,General
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V .  ,V .  ,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V .  ,V .  ,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+DW413B8080,1,  4500,V1.30,River 4500TL-D,SamilPower,V1.30,V1.30,2
+```
+
+## ~/Data/Daily/2016-5-26/DW413B8080.csv
+
+```
+Time,Temperature,PV1 Voltage[V],PV2 Voltage[V],PV1 Current[A],PV2 Current[A],Total energy[KW.Hr],Total operation hours[Hr],Total AC Power[W],Mode,Daily Energy[KW.Hr],PV1 Input Power[W],PV2 Input Power[W],Heatsink Temperature,Current to grid (R Phase)[A],Grid voltage(R Phase)[V],Grid frequency(R Phase)[Hz],Current to grid (S Phase)[A],Grid voltage(S Phase)[V],Grid frequency(S Phase)[Hz],Current to grid (T Phase)[A],Grid voltage(T Phase)[V],Grid frequency(T Phase)[Hz],Reduced amount of CO2[KG],Reduced amount of SO2[KG],Reduced amount of Oil[KG],Reduced amount of Coal[KG]
+2016-5-26 20:15:25,31.4,273.1,285.4,0.5,0.4,11317.9,10506,272,Normal,25.70,157,130,0.0,1.6,227.3,49.99,0.0,0.0,0.00,0.0,0.0,0.00,11283.946,339.537,3033.197,4527.160
+2016-5-26 20:40:41,30.5,324.5,326.0,0.0,0.0,11318.0,10506,0,Wait,25.78,0,0,0.0,0.0,224.8,49.97,0.0,0.0,0.00,0.0,0.0,0.00,11284.046,339.540,3033.224,4527.200
 ```
