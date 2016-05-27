@@ -58,7 +58,7 @@ otherwise.)
 Request has identifier `01 03 02`, empty payload, and end bytes `01 05`.
 
 Response has identifier `01 83 00` and end bytes `11 88`. To-do add payload
-description, see also ... .
+description, see also [ID Info](#dataid-infodw413b8080csv) for that.
 
 ### Current values (voltage, temperature, etcetera)
 
