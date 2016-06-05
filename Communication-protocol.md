@@ -64,9 +64,9 @@ description, see also [ID Info](#dataid-infodw413b8080csv) for that.
 
 Request identifier: `01 02 02`, end bytes: `01 04`, empty payload.
 
-Response identifier: `01 82 02`, end bytes differ. Payload consists of a number
-of integers of 2 bytes each (integer count = payload length / 2). I received 27
-integers/values. The meanings as far as I know:
+Response identifier: `01 82 02`, end bytes differ. Payload consists of 25
+integers of 2 bytes each and 1 integer at the end of 4 bytes (in my case). The
+meanings as far as I know:
 
 1. Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
 1. PV1 voltage in decivolts (2975 = 297.5 V)
@@ -75,8 +75,8 @@ integers/values. The meanings as far as I know:
 1. PV2 current in deciampère
 1. ?
 1. Total operation time in hours
-1. ?
-1. Energy produced today in decawatt hour (474 = 4.74 kW h)
+1. Operating mode? 0=wait, 1=normal, 5=PV power off?
+1. Energy produced today in decawatt hour (474 = 4.74 kWh)
 1. ?
 1. ?
 1. ?
@@ -93,8 +93,8 @@ integers/values. The meanings as far as I know:
 1. Single phase grid voltage in decivolts
 1. Single phase grid frequency in centihertz (4998 = 49.98 Hz)
 1. Output power in watt
-1. ?
-1. Total energy produced, UNCONFIRMED
+1. Total energy produced, in 4 bytes (!), in hectowatt hour (114649 = 11464.9
+kWh)
 
 ### Historical data
 
