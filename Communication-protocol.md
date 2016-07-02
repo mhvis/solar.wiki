@@ -20,6 +20,7 @@ collection of resources.
 ## Confirmed
 
 * SolarRiver 4500 TL-D
+* SolarRiver 5200 TL-D (Multi-Inverter configuration)
 
 # Discovery
 
