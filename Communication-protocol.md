@@ -65,7 +65,7 @@ description, see also [ID Info](#dataid-infodw413b8080csv) for that.
 
 Request identifier: `01 02 02`, end bytes: `01 04`, empty payload.
 
-Response identifier: `01 82 02`, end bytes differ. Payload consists of 25
+Response identifier: `01 82 02` or `01 82 00` (when PV powered off?), end bytes differ. Payload consists of 25
 integers of 2 bytes each and 1 integer at the end of 4 bytes (in my case). The
 meanings as far as I know:
 
