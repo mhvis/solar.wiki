@@ -58,8 +58,36 @@ otherwise.)
 
 Request has identifier `01 03 02`, empty payload, and end bytes `01 05`.
 
-Response has identifier `01 83 00` and end bytes `11 88`. To-do add payload
-description, see also [ID Info](#dataid-infodw413b8080csv) for that.
+Response has identifier `01 83 00` and end bytes `11 88`. Payload:
+
+```
+0x00   31 20 20 34 35 30 30 56 31 2e 33 30 52 69 76 65  1  4500V1.30Rive
+0x10   72 20 34 35 30 30 54 4c 2d 44 00 20 53 61 6d 69  r 4500TL-D. Sami
+0x20   6c 50 6f 77 65 72 00 20 20 20 20 20 44 57 34 31  lPower.     DW41
+0x30   33 42 38 30 38 30 00 00 00 00 00 00 56 31 2e 33  3B8080......V1.3
+0x40   30 56 31 2e 33 30 32                             0V1.302
+```
+
+The payload consists mainly of strings. The meaning and offset of each string:
+
+```
+0x00 Device type (1=Single phase inverter, 2=?)
+0x01 VA rating ("  4500")
+0x07 Firmware version ("V1.30")
+0x0c Model name ("River 4500TL-D")
+0x1a ?
+0x1b ? value=0x20/32/" "
+0x1c Manufacturer ("SamilPower")
+0x26 ?
+0x27 ? value=0x20/32/" "
+0x2c Serial number ("DW413B8080")
+0x36 ? value=0
+0x3c Communication version ("V1.30")
+0x41 Other version ("V1.30")
+0x46 General (?) ("2")
+```
+
+Source: [ID Info](#dataid-infodw413b8080csv).
 
 ### Current values (voltage, temperature, etcetera)
 
@@ -96,6 +124,11 @@ meanings as far as I know:
 1. Output power in watt
 1. Total energy produced, in 4 bytes (!), in hectowatt hour (114649 = 11464.9
 kWh)
+
+Also included in the message are values for heatsink temperature,
+current/voltage/frequency for two-phase grid and
+current/voltage/frequency for three-phase grid.
+However I do not know the offset of these values.
 
 ### Historical data
 
