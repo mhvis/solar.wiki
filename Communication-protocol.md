@@ -100,8 +100,8 @@ meanings as far as I know:
 1. Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
 1. PV1 voltage in decivolts (2975 = 297.5 V)
 1. PV2 voltage in decivolts
-1. PV1 current in deciampère
-1. PV2 current in deciampère
+1. PV1 current in deciampere
+1. PV2 current in deciampere
 1. ?
 1. Total operation time in hours
 1. Operating mode? 0=wait, 1=normal, 5=PV power off?
@@ -118,7 +118,7 @@ meanings as far as I know:
 1. ?
 1. PV1 input power in watt
 1. PV2 input power in watt
-1. Single phase grid current in deciampère
+1. Single phase grid current in deciampere
 1. Single phase grid voltage in decivolts
 1. Single phase grid frequency in centihertz (4998 = 49.98 Hz)
 1. Output power in watt
@@ -308,8 +308,8 @@ Bytes, offset is in hexadecimal, values are received big endian:
 0x07: internal temperature in decicelcius (375 = 37.5 degrees Celcius)
 0x09: PV1 voltage in decivolts (0x0b9f = 2975 = 297.5 V)
 0x0b: PV2 voltage in decivolts (0x0bf6 = 3062 = 306.2V)
-0x0d: PV1 current in deciampère (0x0015 = 21 = 2.1 A)
-0x0f: PV2 current in deciampère
+0x0d: PV1 current in deciampere (0x0015 = 21 = 2.1 A)
+0x0f: PV2 current in deciampere
 0x11: ? 0
 0x13: total operation hours (0x2840 = 10304 hours)
 0x15: ? 1
@@ -317,7 +317,7 @@ Bytes, offset is in hexadecimal, values are received big endian:
 0x19: ? a lot of zeros
 0x2d: PV1 input in watt (0x288 = 648 W)
 0x2f: PV2 input in watt
-0x31: single phase grid in deciampère
+0x31: single phase grid in deciampere
 0x33: single phase grid in decivolts
 0x35: single phase grid in centihertz (0x1386 = 4998 = 49.98 Hz)
 0x37: output power in watt
