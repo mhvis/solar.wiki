@@ -70,22 +70,20 @@ Response has identifier `01 83 00`. Payload:
 
 The payload consists mainly of strings. The meaning and offset of each string:
 
-```
-0x00 Device type (1=Single phase inverter, 2=?)
-0x01 VA rating ("  4500")
-0x07 Firmware version ("V1.30")
-0x0c Model name ("River 4500TL-D")
-0x1a ?
-0x1b ? value=0x20/32/" "
-0x1c Manufacturer ("SamilPower")
-0x26 ?
-0x27 ? value=0x20/32/" "
-0x2c Serial number ("DW413B8080")
-0x36 ? value=0
-0x3c Communication version ("V1.30")
-0x41 Other version ("V1.30")
-0x46 General (?) ("2")
-```
+* 0x00 Device type: 1 = single-phase inverter, 2 = three-phase inverter, 3 = SolarEnvi Monitor, 4 = R-phase inverter of the three combined single-phase ones (?), 5 = S-phase inverter of the three combined single-phase ones (?), 6 = T-phase inverter of the three combined single-phase ones (?).
+* 0x01 VA rating ("  4500")
+* 0x07 Firmware version ("V1.30")
+* 0x0c Model name ("River 4500TL-D")
+* 0x1a ?
+* 0x1b ? value=0x20/32/" "
+* 0x1c Manufacturer ("SamilPower")
+* 0x26 ?
+* 0x27 ? value=0x20/32/" "
+* 0x2c Serial number ("DW413B8080")
+* 0x36 ? value=0
+* 0x3c Communication version ("V1.30")
+* 0x41 Other version ("V1.30")
+* 0x46 General (?) ("2")
 
 Source: [ID Info](#dataid-infodw413b8080csv).
 
