@@ -47,18 +47,18 @@ All messages have the following format, in order:
 * 3 unknown bytes, I think an identifier for the type of request/response.
 * 2 bytes: an integer denoting the payload length.
 * The payload.
-* 2 bytes at the end, I do not know what they mean, they appear time-sensitive.
+* 2 bytes at the end, the checksum, a sum of the previous bytes.
 
-(Integers in messages are always 2 bytes and big endian unless stated
-otherwise.)
+Integers in messages are always 2 bytes and big endian unless stated
+otherwise.
 
 ## Messages
 
 ### Model/version info
 
-Request has identifier `01 03 02`, empty payload, and end bytes `01 05`.
+Request has identifier `01 03 02`, empty payload and checksum `01 05`.
 
-Response has identifier `01 83 00` and end bytes `11 88`. Payload:
+Response has identifier `01 83 00`. Payload:
 
 ```
 0x00   31 20 20 34 35 30 30 56 31 2e 33 30 52 69 76 65  1  4500V1.30Rive
@@ -91,9 +91,9 @@ Source: [ID Info](#dataid-infodw413b8080csv).
 
 ### Current values (voltage, temperature, etcetera)
 
-Request identifier: `01 02 02`, end bytes: `01 04`, empty payload.
+Request identifier: `01 02 02`, empty payload and checksum `01 04`.
 
-Response identifier: `01 82 02` or `01 82 00` (when PV powered off?), end bytes differ. Payload consists of 25
+Response identifier: `01 82 02` or `01 82 00` (when PV powered off?). Payload consists of 25
 integers of 2 bytes each and 1 integer at the end of 4 bytes (in my case). The
 meanings as far as I know:
 
@@ -132,37 +132,35 @@ However I do not know the offset of these values.
 
 ### Historical data
 
-Request identifier: `06 01 02`, end bytes: `01 2a`. The payload has length 2 and
+Request identifier: `06 01 02`. The payload has length 2 and
 consists of two integers with length 1. The first integer denotes the last two
 digits of the start year to request, the second integer denotes the last two
 digits of the end year to request.
 
 The server responds with multiple messages until all requested data is
-transferred. The identifier of each message: `06 61 00`, end bytes: `17 88`.
+transferred. The identifier of each message: `06 61 00`.
 Payload explanation: to-do...
 
 ### Unknown message 1
 
-Request identifier: `01 00 02`, end bytes: `01 02`, empty payload.
+Request identifier: `01 00 02`, checksum: `01 02`, empty payload.
 
-Response identifier: `01 80 00`, end bytes: `04 7e`. Payload is for me the
+Response identifier: `01 80 00`, payload is for me the
 following list of bytes, printed as decimal values: `0 1 2 4 5 9 10 12 17 23 24
 27 28 29 30 31 32 33 34 39 40 49 50 51 52 53 54`
 
 ### Unknown message 2
 
-Request identifier: `01 09 02`, end bytes: `01 0b`, empty payload.
+Request identifier: `01 09 02`, checksum: `01 0b`, empty payload.
 
-Response identifier: `01 89 00`, end bytes: `01 ee`. Payload was for me `55 0c
-00 00`.
+Response identifier: `01 89 00`, payload was for me `55 0c 00 00`.
 
 ### Unknown message 3
 
-Request identifier: `04 00 02`, end bytes: `01 05`, empty payload.
+Request identifier: `04 00 02`, checksum: `01 05`, empty payload.
 
-Response identifier: `04 80 00`, end bytes: `02 26`. The payload was for me a
+Response identifier: `04 80 00`. The payload was for me a
 byte with value 2 followed by a long sequence of bytes with value 0 (160 bytes).
-
 
 # Packet data samples
 
@@ -197,7 +195,7 @@ Bytes:
 0x3d: 00 00 00 00 00 00
 0x43: "V1.30V1.30"
 0x4d: 32?
-0x4e: 11 88, end
+0x4e: 11 88, checksum
 ```
 
 ***
@@ -216,7 +214,7 @@ Bytes:
 0x03: 80 00
 0x05: 00 1b, payload length, 0x1b = 27 bytes
 0x07: unknown payload, decimal byte values: 0 1 2 4 5 9 10 12 17 23 24 27 28 29 30 31 32 33 34 39 40 49 50 51 52 53 54?
-0x22: 04 7e?
+0x22: checksum
 ```
 
 ***
@@ -231,7 +229,7 @@ Bytes:
 0x03: 89 00?
 0x05: 00 04, payload length (4 bytes)
 0x07: 55 0c 00 00? unknown payload
-0x0b: 01 ee? end
+0x0b: checksum
 ```
 
 ***
@@ -323,7 +321,7 @@ Bytes, offset is in hexadecimal, values are received big endian:
 0x37: output power in watt
 0x39: ? 1
 0x3b: ? 0xb1cc = 45516
-0x3d: payload end, 0x9a0 = 2464?
+0x3d: checksum
 ```
 SolarPower Browser values after above response:
 ```
