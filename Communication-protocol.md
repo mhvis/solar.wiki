@@ -3,7 +3,7 @@ talking with a Samil Power inverter over the network. The inverter used while
 deciphering is SolarRiver 4500 TL-D. This protocol probably also applies to
 SolarRiver TL, SolarRiver TL-D and SolarLake TL series inverters (since these
 also work with
-[SolarPower Browser V3](http://www.samilpower.com/downloads_single.php?id=1)).
+[SolarPower Browser V3](http://www.samilpower.com/service.php)).
 Feel free to update this with own findings. If you can confirm that it works for
 your inverter, than that's also nice to add.
 
@@ -44,13 +44,20 @@ response was typically 1.5 seconds.
 All messages have the following format, in order:
 
 * 2 bytes, always 0x55 0xaa.
-* 3 unknown bytes, I think an identifier for the type of request/response.
+* 2 bytes which seem to be an identifier for the type of request/response.
+* 1 byte which I don't know, the value does not seem to matter.
 * 2 bytes: an integer denoting the payload length.
 * The payload.
 * 2 bytes at the end, the checksum, a sum of the previous bytes.
 
 Integers in messages are always 2 bytes and big endian unless stated
-otherwise.
+otherwise. Normally they are unsigned, except for when the value can
+become negative (e.g. for internal temperature).
+
+Strings are null-terminated if they are shorter than their space in the
+packet, which is determined by the protocol.
+Bytes after the 0 byte are ignored.
+It seems that an ASCII encoding is used, non-ASCII characters such as `é` are not supported.
 
 ## Messages
 
@@ -68,19 +75,21 @@ Response has identifier `01 83 00`. Payload:
 0x40   30 56 31 2e 33 30 32                             0V1.302
 ```
 
-The payload consists mainly of strings. The meaning and offset of each string:
+The payload will be of exactly length 71 and consists (only) of
+possibly null-terminated strings. The meaning and offset of each string:
 
-* 0x00 Device type: 1 = single-phase inverter, 2 = three-phase inverter, 3 = SolarEnvi Monitor, 4 = R-phase inverter of the three combined single-phase ones (?), 5 = S-phase inverter of the three combined single-phase ones (?), 6 = T-phase inverter of the three combined single-phase ones (?).
+* 0x00 Device type:
+  * "1" = Single-phase inverter
+  * "2" = Three-phase inverter
+  * "3" = SolarEnvi Monitor
+  * "4" = R-phase inverter of the three combined single-phase ones (?)
+  * "5" = S-phase inverter of the three combined single-phase ones (?)
+  * "6" = T-phase inverter of the three combined single-phase ones (?)
 * 0x01 VA rating ("  4500")
 * 0x07 Firmware version ("V1.30")
 * 0x0c Model name ("River 4500TL-D")
-* 0x1a ?
-* 0x1b ? value=0x20/32/" "
 * 0x1c Manufacturer ("SamilPower")
-* 0x26 ?
-* 0x27 ? value=0x20/32/" "
 * 0x2c Serial number ("DW413B8080")
-* 0x36 ? value=0
 * 0x3c Communication version ("V1.30")
 * 0x41 Other version ("V1.30")
 * 0x46 General (?) ("2")
@@ -91,42 +100,27 @@ Source: [ID Info](#dataid-infodw413b8080csv).
 
 Request identifier: `01 02 02`, empty payload and checksum `01 04`.
 
-Response identifier: `01 82 02` or `01 82 00` (when PV powered off?). Payload consists of 25
-integers of 2 bytes each and 1 integer at the end of 4 bytes (in my case). The
-meanings as far as I know:
+Response identifier: `01 82` (and inconsistent third byte which is usually 0).
+Payload consists of a couple of integers which are mostly 2 bytes except for a few
+values that need 4 bytes, given below.
+The meanings as far as I know:
 
-1. Internal temperature in decicelcius (375 = 37.5 degrees Celcius)
-1. PV1 voltage in decivolts (2975 = 297.5 V)
-1. PV2 voltage in decivolts
-1. PV1 current in deciampere
-1. PV2 current in deciampere
-1. ?
-1. Total operation time in hours
-1. Operating mode? 0=wait, 1=normal, 5=PV power off?
-1. Energy produced today in decawatt hour (474 = 4.74 kWh)
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. ?
-1. PV1 input power in watt
-1. PV2 input power in watt
-1. Single phase grid current in deciampere
-1. Single phase grid voltage in decivolts
-1. Single phase grid frequency in centihertz (4998 = 49.98 Hz)
-1. Output power in watt
-1. Total energy produced, in 4 bytes (!), in hectowatt hour (114649 = 11464.9
-kWh)
-
-Also included in the message are values for heatsink temperature,
-current/voltage/frequency for two-phase grid and
-current/voltage/frequency for three-phase grid.
-However I do not know the offset of these values.
+* 0x00 Internal temperature in decicelcius, two's complement number (375 = 37.5 degrees Celcius)
+* 0x02 PV1 voltage in decivolts (2975 = 297.5 V)
+* 0x04 PV2 voltage in decivolts
+* 0x06 PV1 current in deciampere
+* 0x08 PV2 current in deciampere
+* 0x0a Total operation time in hours, in 4 bytes!
+* 0x0e Operating mode? 0=wait, 1=normal, 2=fault, 3=permanent fault, 4=check, 5=PV power off
+* 0x10 Energy produced today in decawatt hour (474 = 4.74 kWh)
+* 0x12 ?
+* 0x26 PV1 input power in watt
+* 0x28 PV2 input power in watt
+* 0x2a Current to grid in deciampere
+* 0x2c Grid voltage in decivolts
+* 0x2e Grid frequency in centihertz (4998 = 49.98 Hz)
+* 0x30 Output power in watt
+* 0x32 Total energy produced, in 4 bytes (!), in hectowatt hour (114649 = 11464.9 kWh)
 
 ### Historical data
 
@@ -163,6 +157,8 @@ byte with value 2 followed by a long sequence of bytes with value 0 (160 bytes).
 # Packet data samples
 
 This is a collection of packets I used for determining the protocol.
+Aside from these samples, I also used a script for simulating an inverter,
+in combination with SolarPower Browser V3.
 
 ***
 
