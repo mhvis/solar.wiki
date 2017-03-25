@@ -63,7 +63,7 @@ It seems that an ASCII encoding is used, non-ASCII characters such as `é` are n
 
 ### Model/version info
 
-Request has identifier `01 03 02`, empty payload and checksum `01 05`.
+Request has identifier `01 03 02` (hex), empty payload and checksum `01 05`.
 
 Response has identifier `01 83 00`. Payload:
 
@@ -125,13 +125,63 @@ The meanings as far as I know:
 ### Historical data
 
 Request identifier: `06 01 02`. The payload has length 2 and
-consists of two integers with length 1. The first integer denotes the last two
-digits of the start year to request, the second integer denotes the last two
+consists of two integers with length 1. The first integer stands for the last two
+digits of the start year to request, the second integer stands for the last two
 digits of the end year to request.
 
 The server responds with multiple messages until all requested data is
 transferred. The identifier of each message: `06 61 00`.
-Payload explanation: to-do...
+For each day of the year three packets with data is sent.
+Payload explanation:
+
+* 0x00 Last two digits of the year of current data packet (0-99)
+* 0x01 Month number (1-12)
+* 0x02 Day number (1-31)
+* 0x03 ? for me it is always `00 00 01 38 00 00 00 03 00 00 00`
+* 0x0e Sequence number for the current day in 1 byte, either 0, 1 or 2
+* 0x0f One of the three parts of a textual ASCII csv encoding
+for the complete day, which looks like shown below in the example.
+The csv values are separated by CR+LF newlines (\r\n, `0x0d0a`).
+
+Example of the payloads for a full day, in 3 packets:
+
+```
+      YY MM DD ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? NR start of text
+      \/ \/ \/                                  \/ \/
+0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 00 30   ......8........0
+0010  30 3a 30 30 2c 2d 2d 2d 33 33 0d 0a 30 31 3a 30   0:00,---33..01:0
+0020  30 2c 30 2e 30 30 20 0d 0a 30 32 3a 30 30 2c 30   0,0.00 ..02:00,0
+0030  2e 30 30 20 0d 0a 30 33 3a 30 30 2c 30 2e 30 30   .00 ..03:00,0.00
+0040  20 0d 0a 30 34 3a 30 30 2c 30 2e 30 30 20 0d 0a    ..04:00,0.00 ..
+0050  30 35 3a 30 30 2c 30 2e 30 30 20 0d 0a 30 36 3a   05:00,0.00 ..06:
+0060  30 30 2c 30 2e 30 30 20 0d 0a 30 37 3a 30 30 2c   00,0.00 ..07:00,
+0070  30 2e 30 33 20 0d 0a 30 38 3a 30 30 2c 30 2e 32   0.03 ..08:00,0.2
+0080  32 20 0d 0a 30 39 3a 30 30 2c 31 2e 31 36 20      2 ..09:00,1.16 
+
+                                                NR continuation of text
+                                                \/ \/
+0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 01 0d   ......8.........
+0010  0a 31 30 3a 30 30 2c 32 2e 36 31 20 0d 0a 31 31   .10:00,2.61 ..11
+0020  3a 30 30 2c 33 2e 32 30 20 0d 0a 31 32 3a 30 30   :00,3.20 ..12:00
+0030  2c 33 2e 32 30 20 0d 0a 31 33 3a 30 30 2c 32 2e   ,3.20 ..13:00,2.
+0040  31 37 20 0d 0a 31 34 3a 30 30 2c 31 2e 39 37 20   17 ..14:00,1.97 
+0050  0d 0a 31 35 3a 30 30 2c 30 2e 37 31 20 0d 0a 31   ..15:00,0.71 ..1
+0060  36 3a 30 30 2c 30 2e 38 35 20 0d 0a 31 37 3a 30   6:00,0.85 ..17:0
+0070  30 2c 30 2e 36 37 20 0d 0a 31 38 3a 30 30 2c 30   0,0.67 ..18:00,0
+0080  2e 31 32 20 0d 0a 31 39 3a 30 30 2c 30 2e 30      .12 ..19:00,0.0
+
+                                                NR continuation of text
+                                                \/ \/
+0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 02 30   ......8........0
+0010  20 0d 0a 32 30 3a 30 30 2c 30 2e 30 30 20 0d 0a    ..20:00,0.00 ..
+0020  32 31 3a 30 30 2c 30 2e 30 30 20 0d 0a 32 32 3a   21:00,0.00 ..22:
+0030  30 30 2c 30 2e 30 30 20 0d 0a 32 33 3a 30 30 2c   00,0.00 ..23:00,
+0040  30 2e 30 30 20 0d 0a                              0.00 ..
+
+```
+
+When all data is transferred, the inverter sends a closing packet to notify this.
+This packet has identifier `06 81 00` and empty payload.
 
 ### Unknown message 1
 
