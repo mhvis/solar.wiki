@@ -130,25 +130,29 @@ digits of the start year to request, the second integer stands for the last two
 digits of the end year to request.
 
 The server responds with multiple messages until all requested data is
-transferred. The identifier of each message: `06 61 00`.
-For each day of the year three packets with data is sent.
-Payload explanation:
+transferred. The identifier of each message is `06 61 00`.
+For each day of the year a number of packets is sent.
+These packets have a data string with them which must be concatenated with the other packets of the same day,
+to form the data for a complete day.
+The data for one day is a csv encoded string.
+Explanation of the payload of a single packet:
 
-* 0x00 Last two digits of the year of current data packet (0-99)
+* 0x00 Last two digits of the year of current packet (0-99)
 * 0x01 Month number (1-12)
 * 0x02 Day number (1-31)
-* 0x03 ? for me it is always `00 00 01 38 00 00 00 03 00 00 00`
-* 0x0e Sequence number for the current day in 1 byte, either 0, 1 or 2
-* 0x0f One of the three parts of a textual ASCII csv encoding
+* 0x03 ? for me it is always `00 00 01 38`
+* 0x07 4-byte integer: specifies the number of data packets that will be sent for the current day
+* 0x0b 4-byte integer: sequence number of the data packet for the current day
+* 0x0f One of the parts of a textual ASCII csv encoding
 for the complete day, which looks like shown below in the example.
 The csv values are separated by CR+LF newlines (\r\n, `0x0d0a`).
 
 Example of the payloads for a full day, in 3 packets:
 
 ```
-      YY MM DD ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? NR start of text
-      \/ \/ \/                                  \/ \/
-0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 00 30   ......8........0
+      YY MM DD ?? ?? ?? ??|Data count |Sequence nr|Start of text
+      \/ \/ \/            |\/ \/ \/ \/|\/ \/ \/ \/|\/
+0000  11 03 16 00 00 01 38|00 00 00 03|00 00 00 00|30   ......8........0
 0010  30 3a 30 30 2c 2d 2d 2d 33 33 0d 0a 30 31 3a 30   0:00,---33..01:0
 0020  30 2c 30 2e 30 30 20 0d 0a 30 32 3a 30 30 2c 30   0,0.00 ..02:00,0
 0030  2e 30 30 20 0d 0a 30 33 3a 30 30 2c 30 2e 30 30   .00 ..03:00,0.00
@@ -158,8 +162,8 @@ Example of the payloads for a full day, in 3 packets:
 0070  30 2e 30 33 20 0d 0a 30 38 3a 30 30 2c 30 2e 32   0.03 ..08:00,0.2
 0080  32 20 0d 0a 30 39 3a 30 30 2c 31 2e 31 36 20      2 ..09:00,1.16 
 
-                                                NR continuation of text
-                                                \/ \/
+                                                   Continuation of text
+                                                   \/
 0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 01 0d   ......8.........
 0010  0a 31 30 3a 30 30 2c 32 2e 36 31 20 0d 0a 31 31   .10:00,2.61 ..11
 0020  3a 30 30 2c 33 2e 32 30 20 0d 0a 31 32 3a 30 30   :00,3.20 ..12:00
@@ -170,8 +174,8 @@ Example of the payloads for a full day, in 3 packets:
 0070  30 2c 30 2e 36 37 20 0d 0a 31 38 3a 30 30 2c 30   0,0.67 ..18:00,0
 0080  2e 31 32 20 0d 0a 31 39 3a 30 30 2c 30 2e 30      .12 ..19:00,0.0
 
-                                                NR continuation of text
-                                                \/ \/
+                                                   Continuation of text
+                                                   \/
 0000  11 03 16 00 00 01 38 00 00 00 03 00 00 00 02 30   ......8........0
 0010  20 0d 0a 32 30 3a 30 30 2c 30 2e 30 30 20 0d 0a    ..20:00,0.00 ..
 0020  32 31 3a 30 30 2c 30 2e 30 30 20 0d 0a 32 32 3a   21:00,0.00 ..22:
