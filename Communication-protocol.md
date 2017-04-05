@@ -134,7 +134,7 @@ transferred. The identifier of each message is `06 61 00`.
 For each day of the year a number of packets is sent.
 These packets have a data string with them which must be concatenated with the other packets of the same day,
 to form the data for a complete day.
-The data for one day is a csv encoded string.
+The data for a complete day is a csv encoded string.
 Explanation of the payload of a single packet:
 
 * 0x00 Last two digits of the year of current packet (0-99)
