@@ -92,11 +92,16 @@ possibly null-terminated strings. The meaning and offset of each string:
 * 0x2c Serial number ("DW413B8080")
 * 0x3c Communication version ("V1.30")
 * 0x41 Other version ("V1.30")
-* 0x46 General (?) ("2")
+* 0x46 General (?, protocol version?) ("2")
+  * The SolarPower Browser software seems to use this value to determine
+    how to interpret the other messages. When this is set to 1 instead of 2
+    the software expects a different format for the data values. Sending a data
+    packet like the one in next section results in scrambled data in the UI
+    with values swapped.
 
 Source: [ID Info](#dataid-infodw413b8080csv).
 
-### Current values (voltage, temperature, etcetera)
+### Current values (voltage, temperature, et cetera)
 
 Request identifier: `01 02 02`, empty payload and checksum `01 04`.
 
