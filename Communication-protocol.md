@@ -199,6 +199,8 @@ Response identifier: `01 80 00`, payload is for me the
 following list of bytes, printed as decimal values: `0 1 2 4 5 9 10 12 17 23 24
 27 28 29 30 31 32 33 34 39 40 49 50 51 52 53 54`
 
+This seems to be some specification of the format of the current status data response.
+
 ### Unknown message 2
 
 Request identifier: `01 09 02`, checksum: `01 0b`, empty payload.
