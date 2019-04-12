@@ -93,12 +93,10 @@ possibly null-terminated strings. The meaning and offset of each string:
   * This value seems to have influence on how other messages should be interpreted
 * 0x3c Communication version ("V1.30")
 * 0x41 Other version ("V1.30")
-* 0x46 General (?, protocol version?) ("2")
-  * The SolarPower Browser software seems to use this value to determine
-    how to interpret the other messages. When this is set to 1 instead of 2
-    the software expects a different format for the data values. Sending a data
-    packet like the one in next section results in scrambled data in the UI
-    with values swapped.
+* 0x46 General (?, protocol version??) ("2")
+  * When this is 1, PV2 voltage and PV2 current is interpreted as volts and amperes
+    instead of decivolts and deciamperes in the SolarPower Browser software. The
+    other values are not displayed differently.
 
 Source: [ID Info](#dataid-infodw413b8080csv).
 
