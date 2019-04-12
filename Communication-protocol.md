@@ -90,6 +90,7 @@ possibly null-terminated strings. The meaning and offset of each string:
 * 0x0c Model name ("River 4500TL-D")
 * 0x1c Manufacturer ("SamilPower")
 * 0x2c Serial number ("DW413B8080")
+  * This value seems to have influence on how other messages should be interpreted
 * 0x3c Communication version ("V1.30")
 * 0x41 Other version ("V1.30")
 * 0x46 General (?, protocol version?) ("2")
