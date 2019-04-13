@@ -85,7 +85,7 @@ possibly null-terminated strings. The meaning and offset of each string:
   * "4" = R-phase inverter of the three combined single-phase ones (?)
   * "5" = S-phase inverter of the three combined single-phase ones (?)
   * "6" = T-phase inverter of the three combined single-phase ones (?)
-* 0x01 Volt-ampere rating ("  4500")
+* 0x01 VA rating ("  4500")
 * 0x07 Firmware version ("V1.30")
 * 0x0c Model name ("River 4500TL-D")
 * 0x1c Manufacturer ("SamilPower")
