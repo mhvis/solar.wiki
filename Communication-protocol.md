@@ -90,55 +90,93 @@ possibly null-terminated strings. The meaning and offset of each string:
 * 0x0c Model name ("River 4500TL-D")
 * 0x1c Manufacturer ("SamilPower")
 * 0x2c Serial number ("DW413B8080")
-  * This value seems to have influence on how other messages should be interpreted
+  * This value seems to have influence on how status values should be interpreted
 * 0x3c Communication version ("V1.30")
 * 0x41 Other version ("V1.30")
 * 0x46 General (?, protocol version??) ("2")
-  * When this is 1, PV2 voltage and PV2 current is interpreted as volts and amperes
-    instead of decivolts and deciamperes in the SolarPower Browser software. The
-    other values are not displayed differently.
+  * This also seems to influence on how status values should be interpreted, in a minor way
 
 Source: [ID Info](#dataid-infodw413b8080csv).
 
-### Current values (voltage, temperature, et cetera)
+
+### Status data format
+
+This requests the inverter for the specification of the data types that are present in the status data response, and also in which order they will appear in that response.
+
+Request identifier: `01 00 02`, checksum: `01 02`, empty payload.
+
+Response identifier: `01 80 00`. Each byte in the payload specifies a type of data that will appear in the status data response according to the list below. The order of the type specifications as they appear in the payload will be the same as the order in which the data values will appear in the status response. Each status value in the status response will always be 2 bytes long, which results in that the payload length of the status response will effectively be always twice the length of this format response. An example payload for this format response is `00 01 02 04 05 09 0a 0c 11 17 18 1b 1c 1d 1e 1f 20 21 22 27 28 31 32 33 34 35 36`. The known data types that can appear in the list are given here, note that these are not offsets but a possible value of a byte in the payload.
+
+* 0x00 Internal temperature in tenths of degrees Celcius, two's complement number (375 = 37.5 degrees Celcius)
+* 0x01 PV1 voltage in decivolts (2975 = 297.5 V)
+* 0x02 PV2 voltage in decivolts
+* 0x04 PV1 current in deciampere
+* 0x05 PV2 current in deciampere
+* 0x07 Energy total in tenths of kWh first part
+* 0x08 Energy total second part
+* 0x09 Total operation time in hours first part big endian
+* 0x0a Total operation time in hours last part
+* 0x0b Output power in watt
+* 0x0c Operating mode, 0=wait, 1=normal, 2=fault, 3=permanent fault, 4=check, 5=PV power off
+* 0x11 Energy produced today in hundreds of kWh (474 = 4.74 kWh)
+* 0x17
+* 0x18
+* 0x19
+* 0x1a
+* 0x1b
+* 0x1c ? These unknown types 0x17 till 0x22 may be for indicating fault codes but I have not looked into it
+* 0x1d
+* 0x1e
+* 0x1f
+* 0x20
+* 0x21
+* 0x22
+* 0x27 PV1 input power in watt
+* 0x28 PV2 input power in watt
+* 0x2f Heatsink temperature in tenths of degrees Celcius
+* 0x31 Single phase inverter or R-phase of a three-phase inverter: current to grid in tenths of ampere
+* 0x32 Single phase inverter or R-phase of a three-phase inverter: grid voltage in tenths of volts
+* 0x33 Single phase inverter or R-phase of a three-phase inverter: grid frequency in hundreds of hertz (4998 = 49.98 Hz)
+* 0x34 Output power in watt
+* 0x35 Total energy produced first part, in hectowatt hour (114649 = 11464.9 kWh)
+* 0x36 Total energy produced second part
+* 0x51 Three-phase inverter only, S phase: current to grid in tenths of ampere
+* 0x52 Three-phase inverter only, S phase: grid voltage in tenths of volts
+* 0x53 Three-phase inverter only, S phase: grid frequency in hundreds of hertz
+* 0x71 Three-phase inverter only, T phase: current to grid in tenths of ampere
+* 0x72 Three-phase inverter only, T phase: grid voltage in tenths of volts
+* 0x73 Three-phase inverter only, T phase: grid frequency in hundreds of hertz
+
+
+### Status data (voltage, temperature, et cetera)
 
 Request identifier: `01 02 02`, empty payload and checksum `01 04`.
 
-Response identifier: `01 82` (and inconsistent third byte which is usually 0).
-Payload consists of a couple of integers which are mostly 2 bytes except for a few
-values that need 4 bytes, given below.
-The meanings as far as I know:
+Response identifier: `01 82` and an inconsistent third byte which is usually 0. The payload is a list of integer values where each value is 2 bytes long and big endian. The values that you can expect in the payload are documented in the earlier section on the status data format. An example payload:
 
-* 0x00 Internal temperature in decicelcius, two's complement number (375 = 37.5 degrees Celcius)
-* 0x02 PV1 voltage in decivolts (2975 = 297.5 V)
-* 0x04 PV2 voltage in decivolts
-* 0x06 PV1 current in deciampere
-* 0x08 PV2 current in deciampere
-* 0x0a Total operation time in hours, in 4 bytes!
-* 0x0e Operating mode? 0=wait, 1=normal, 2=fault, 3=permanent fault, 4=check, 5=PV power off
-* 0x10 Energy produced today in decawatt hour (474 = 4.74 kWh)
-* 0x12 ?
-* 0x26 PV1 input power in watt
-* 0x28 PV2 input power in watt
-* 0x2a Current to grid in deciampere
-* 0x2c Grid voltage in decivolts
-* 0x2e Grid frequency in centihertz (4998 = 49.98 Hz)
-* 0x30 Output power in watt
-* 0x32 Total energy produced, in 4 bytes (!), in hectowatt hour (114649 = 11464.9 kWh)
+```
+0000   01 77 0b 9f 0b f6 00 15 00 14 00 00 28 40 00 01
+0010   01 da 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0020   00 00 00 00 00 00 02 88 02 6f 00 37 09 14 13 86
+0030   04 ee 00 01 b1 cc
+```
+
+* 0x00 Internal temperature 0x01 0x77 = 375 = 37.5 degrees Celcius
+* 0x02 PV1 voltage of 297.5 V
+* ...
+* 0x0a Total operation time 0x00 0x00 0x28 0x40 = 10304 hours
+* ...
 
 ### Historical data
 
-Request identifier: `06 01 02`. The payload has length 2 and
-consists of two integers with length 1. The first integer stands for the last two
-digits of the start year to request, the second integer stands for the last two
-digits of the end year to request.
+Request identifier: `06 01 02`. The payload has length 2 and consists of two integers with length 1 to specify the period for which you want to receive data. The first integer indicates the last two digits of the start year, the second integer indicates the last two digits of the end year.
 
 The server responds with multiple messages until all requested data is
 transferred. The identifier of each message is `06 61 00`.
 For each day of the year a number of packets is sent.
 These packets have a data string with them which must be concatenated with the other packets of the same day,
 to form the data for a complete day.
-The data for a complete day is a csv encoded string.
+The data for a complete day is a CSV formatted string.
 Explanation of the payload of a single packet:
 
 * 0x00 Last two digits of the year of current packet (0-99)
@@ -149,7 +187,7 @@ Explanation of the payload of a single packet:
 * 0x0b 4-byte integer: sequence number of the data packet for the current day
 * 0x0f One of the parts of a textual ASCII csv encoding
 for the complete day, which looks like shown below in the example.
-The csv values are separated by CR+LF newlines (\r\n, `0x0d0a`).
+The CSV values are separated by CR+LF newlines (\r\n, `0x0d0a`).
 
 Example of the payloads for a full day, in 3 packets:
 
@@ -191,15 +229,6 @@ Example of the payloads for a full day, in 3 packets:
 When all data is transferred, the inverter sends a closing packet to notify this.
 This packet has identifier `06 81 00` and empty payload.
 
-### Unknown message 1
-
-Request identifier: `01 00 02`, checksum: `01 02`, empty payload.
-
-Response identifier: `01 80 00`, payload is for me the
-following list of bytes, printed as decimal values: `0 1 2 4 5 9 10 12 17 23 24
-27 28 29 30 31 32 33 34 39 40 49 50 51 52 53 54`
-
-This seems to be some specification of the format of the current status data response.
 
 ### Unknown message 2
 
