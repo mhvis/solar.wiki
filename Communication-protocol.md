@@ -117,7 +117,7 @@ Response identifier: `01 80 00`. Each byte in the payload specifies a type of da
 * 0x09 Total operation time in hours first part big endian
 * 0x0a Total operation time in hours last part
 * 0x0b Output power in watt
-* 0x0c Operating mode, 0=wait, 1=normal, 2=fault, 3=permanent fault, 4=check, 5=PV power off
+* 0x0c Operation mode, 0=wait, 1=normal, 2=fault, 3=permanent fault, 4=check, 5=PV power off
 * 0x11 Energy produced today in hundreds of kWh (474 = 4.74 kWh)
 * 0x17
 * 0x18
