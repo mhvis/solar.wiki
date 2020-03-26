@@ -19,6 +19,7 @@ collection of resources.
 
 ## Confirmed
 
+* SolarRiver 3400 TL-D
 * SolarRiver 4500 TL-D
 * SolarRiver 5200 TL-D (Multi-Inverter configuration)
 
