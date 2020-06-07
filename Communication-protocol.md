@@ -1,11 +1,5 @@
-This document describes my findings on the communication protocol used when
-talking with a Samil Power inverter over the network. The inverter used while
-deciphering is SolarRiver 4500 TL-D. This protocol probably also applies to
-SolarRiver TL, SolarRiver TL-D and SolarLake TL series inverters (since these
-also work with
-[SolarPower Browser V3](http://www.samilpower.com/service.php)).
-Feel free to update this with own findings. If you can confirm that it works for
-your inverter, than that's also nice to add.
+This document describes my findings on the communication protocol used for
+talking with a Samil Power inverter over the network.
 
 The [discovery](#discovery) and [communication](#communication) parts explain
 the communication protocol, the parts after that don't add value, they're just a
@@ -17,11 +11,16 @@ collection of resources.
 * SolarRiver TL-D series
 * SolarLake TL series
 
-## Confirmed
+This is based on the notion that the
+[SolarPower Browser V3](https://web.archive.org/web/20190720131520/http://www.samilpower.com/service.php)
+software supports these inverters according to the Samil Power website.
+
+The following inverters have been confirmed to work with the protocol:
 
 * SolarRiver 3400 TL-D
 * SolarRiver 4500 TL-D
-* SolarRiver 5200 TL-D (Multi-Inverter configuration)
+* SolarRiver 5200 TL-D
+* SolarLake 17K
 
 # Discovery
 
@@ -247,8 +246,13 @@ byte with value 2 followed by a long sequence of bytes with value 0 (160 bytes).
 # Packet data samples
 
 This is a collection of packets I used for determining the protocol.
+The inverter used is SolarRiver 4500 TL-D, which connected to an installation of the official
+[SolarPower Browser V3](https://web.archive.org/web/20190720131520/http://www.samilpower.com/service.php)
+client.
+
 Aside from these samples, I also used a script for simulating an inverter,
-in combination with SolarPower Browser V3.
+by having the official SolarPower Browser V3 software tricked into connecting to that fake inverter,
+to test different inverter types or 'extreme' values.
 
 ***
 
