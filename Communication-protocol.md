@@ -1,1 +1,1 @@
-This page has been moved to [mhvis.github.io/solar/](https://mhvis.github.io/solar/communication-protocol.html)!
+This page has been moved to [mhvis.github.io/solar/](https://mhvis.github.io/solar/)!
